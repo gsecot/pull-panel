@@ -125,6 +125,8 @@ bookmarks folder mode, GitHub Enterprise, several accounts.
   a moment ago. A code sent to you by someone else would give them a token for
   your account.
 
+See also the [privacy policy](PRIVACY.md).
+
 To report a vulnerability, use GitHub's private vulnerability reporting on this
 repository rather than a public issue.
 
@@ -137,7 +139,10 @@ npm test
 npm run check      # Biome lint and format check
 npm run build      # typecheck and production build
 npm run icons      # regenerate PNG icons from assets/icon.svg
+npm run package    # build and zip dist/ for the Chrome Web Store
 ```
+
+Store listing texts, screenshots and the promo tile live in `store/`.
 
 ## License
 
