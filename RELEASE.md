@@ -32,8 +32,9 @@
 2. In the [developer dashboard](https://chrome.google.com/webstore/devconsole),
    open Pull Panel for GitHub › **Package** › **Upload new package** and pick
    the zip.
-3. If the listing, permissions or data use changed, update them from
-   [`store/listing.md`](store/listing.md); then **Submit for review**.
+3. If the extension gained a permission or handles new data, add its
+   justification under **Privacy practices** and update
+   [PRIVACY.md](PRIVACY.md); then **Submit for review**.
 
 The Chrome Web Store accepts a version only once and only if it is higher
 than the published one, so every upload needs a new `npm version`.

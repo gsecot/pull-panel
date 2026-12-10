@@ -5,6 +5,11 @@ your open GitHub pull requests and the ones waiting for your review, kept up to
 date in the background. It uses GitHub's official GraphQL API, never page
 scraping, and talks to no server other than GitHub.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/screenshot-dark.png">
+  <img alt="The Pull Panel side panel listing pull requests grouped by repository, with review and check states" src="assets/screenshot-light.png">
+</picture>
+
 ## What it shows
 
 - **Review requested**: `is:pr is:open review-requested:@me`, which includes
@@ -142,8 +147,8 @@ npm run icons      # regenerate PNG icons from assets/icon.svg
 npm run package    # build and zip dist/ for the Chrome Web Store
 ```
 
-Store listing texts, screenshots and the promo tile live in `store/`; see
-[RELEASE.md](RELEASE.md) for cutting a release and publishing it.
+See [RELEASE.md](RELEASE.md) for cutting a release and publishing it to the
+Chrome Web Store.
 
 ## License
 
