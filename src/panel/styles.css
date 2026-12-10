@@ -1,0 +1,545 @@
+/* Colours and shapes follow Primer, the design system of github.com, so the
+   panel reads like GitHub's own pull request dashboard in both themes. */
+:root {
+	color-scheme: light dark;
+	--fg: light-dark(#1f2328, #f0f6fc);
+	--fg-muted: light-dark(#59636e, #9198a1);
+	--fg-accent: light-dark(#0969da, #4493f8);
+	--fg-success: light-dark(#1a7f37, #3fb950);
+	--fg-attention: light-dark(#9a6700, #d29922);
+	--fg-danger: light-dark(#d1242f, #f85149);
+	--bg: light-dark(#ffffff, #0d1117);
+	--bg-muted: light-dark(#f6f8fa, #151b23);
+	--bg-neutral: light-dark(#818b981f, #656c7633);
+	--bg-attention: light-dark(#fff8c5, #bb800926);
+	--border: light-dark(#d1d9e0, #3d444d);
+	--border-muted: light-dark(#d1d9e0b3, #3d444db3);
+	--border-attention: light-dark(#d4a72c66, #bb800966);
+	--accent: light-dark(#0969da, #1f6feb);
+	--btn-bg: light-dark(#f6f8fa, #212830);
+	--btn-hover: light-dark(#eff2f5, #262c36);
+	--btn-primary: light-dark(#1f883d, #238636);
+	--btn-primary-hover: light-dark(#1c8139, #29903b);
+	--row-hover: light-dark(#f6f8fa, #151b23);
+	/* Set from Settings › Text size; everything else is sized relative to it. */
+	font:
+		var(--text-size, 15px) / 1.5 -apple-system,
+		BlinkMacSystemFont,
+		"Segoe UI",
+		"Noto Sans",
+		Helvetica,
+		Arial,
+		sans-serif;
+	color: var(--fg);
+	background: var(--bg);
+}
+
+body {
+	margin: 0;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+a {
+	color: var(--fg-accent);
+}
+
+input,
+select,
+button {
+	font: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: -2px;
+}
+
+.octicon {
+	flex: none;
+	vertical-align: text-bottom;
+}
+
+.muted {
+	color: var(--fg-muted);
+}
+
+/* Buttons */
+
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	height: 2.2em;
+	padding: 0 0.85em;
+	color: var(--fg);
+	background: var(--btn-bg);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.btn:disabled {
+	cursor: default;
+	color: var(--fg-muted);
+}
+
+.btn:hover:not(:disabled) {
+	background: var(--btn-hover);
+}
+
+.btn-sm {
+	height: 1.9em;
+	padding: 0 0.65em;
+	font-size: 0.86rem;
+}
+
+.icon-btn {
+	width: 2.2em;
+	padding: 0;
+	color: var(--fg-muted);
+}
+
+.btn-primary {
+	color: #fff;
+	background: var(--btn-primary);
+	border-color: transparent;
+}
+
+.btn-primary:hover:not(:disabled) {
+	background: var(--btn-primary-hover);
+}
+
+.btn-danger {
+	color: var(--fg-danger);
+}
+
+.btn-invisible {
+	display: inline-flex;
+	align-items: center;
+	padding: 6px;
+	color: var(--fg-muted);
+	background: none;
+	border: 0;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.btn-invisible:hover {
+	color: var(--fg);
+	background: var(--bg-neutral);
+}
+
+/* Header */
+
+.toolbar {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	background: var(--bg-muted);
+	border-bottom: 1px solid var(--border);
+}
+
+.toolbar h1 {
+	flex: 1;
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.mark {
+	color: var(--fg-success);
+}
+
+.subhead {
+	padding: 8px 12px 0;
+	font-size: 0.86rem;
+	color: var(--fg-muted);
+}
+
+.spin {
+	animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.spin {
+		animation: none;
+	}
+}
+
+/* Sections */
+
+.section {
+	padding: 0 12px;
+}
+
+.section h2 {
+	font-size: inherit;
+}
+
+.section-toggle {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: 100%;
+	padding: 14px 0 8px;
+	color: var(--fg);
+	background: none;
+	border: 0;
+	font-size: 1.07rem;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+}
+
+.chevron {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.75rem;
+	height: 1.75rem;
+	color: var(--fg-muted);
+	border-radius: 6px;
+	font-size: 0.93rem;
+}
+
+.section-toggle:hover .chevron,
+.section-toggle[aria-expanded="true"] .chevron {
+	background: var(--bg-neutral);
+}
+
+.counter {
+	min-width: 1.4em;
+	padding: 0 6px;
+	font-size: 0.8rem;
+	font-weight: 500;
+	line-height: 1.5;
+	text-align: center;
+	background: var(--bg-neutral);
+	border-radius: 2em;
+}
+
+/* Bordered list box, like GitHub's issue and pull request lists */
+
+.box {
+	overflow: hidden;
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.box li {
+	border-top: 1px solid var(--border-muted);
+}
+
+.repo-name {
+	border-top: 0;
+}
+
+.box > ul:first-child > li:first-child,
+.repo-group:first-child .blankslate {
+	padding: 16px;
+	color: var(--fg-muted);
+	text-align: center;
+}
+
+.repo-name {
+	padding: 6px 12px;
+	font-size: 0.86rem;
+	font-weight: 600;
+	color: var(--fg-muted);
+	background: var(--bg-muted);
+	border-top: 1px solid var(--border-muted);
+}
+
+/* Pull request rows */
+
+.pull {
+	position: relative;
+	display: flex;
+	align-items: flex-start;
+}
+
+.pull:hover {
+	background: var(--row-hover);
+}
+
+.pull a {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	padding: 10px 4px 10px 14px;
+	color: inherit;
+	text-decoration: none;
+}
+
+.unread {
+	position: absolute;
+	top: calc(10px + 0.75em - 3px);
+	left: 4px;
+	width: 6px;
+	height: 6px;
+	background: var(--accent);
+	border-radius: 50%;
+}
+
+.state {
+	margin-top: 0.25em;
+}
+
+.state.open {
+	color: var(--fg-success);
+}
+
+.state.draft {
+	color: var(--fg-muted);
+}
+
+.body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.title {
+	display: -webkit-box;
+	overflow: hidden;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	font-weight: 500;
+	overflow-wrap: anywhere;
+}
+
+.pull a:hover .title {
+	color: var(--fg-accent);
+}
+
+.meta,
+.status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	column-gap: 6px;
+	font-size: 0.86rem;
+	color: var(--fg-muted);
+}
+
+/* The separator trails each item, so a wrapped line never starts with one. */
+.meta > :not(:last-child)::after {
+	content: "•";
+	margin-left: 6px;
+}
+
+.author {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.avatar {
+	width: 1.15em;
+	height: 1.15em;
+	border-radius: 50%;
+	box-shadow: 0 0 0 1px var(--border-muted);
+}
+
+.avatar.ghost {
+	display: inline-block;
+	background: var(--bg-neutral);
+}
+
+.status {
+	column-gap: 12px;
+	margin-top: 2px;
+}
+
+.review,
+.ci {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.review .octicon,
+.ci .octicon {
+	vertical-align: middle;
+}
+
+.review.review_required .octicon,
+.ci.pending .octicon {
+	color: var(--fg-attention);
+}
+
+.review.approved .octicon,
+.ci.success .octicon {
+	color: var(--fg-success);
+}
+
+.review.changes_requested .octicon,
+.ci.failure .octicon {
+	color: var(--fg-danger);
+}
+
+.review.draft .octicon {
+	color: var(--fg-muted);
+}
+
+/* Shown on hover or keyboard focus only, so the lists stay quiet. */
+.hide {
+	margin: 6px 6px 0 0;
+	opacity: 0;
+}
+
+.hide:focus-visible,
+.pull:hover .hide {
+	opacity: 1;
+}
+
+/* Banners: Primer's warning flash */
+
+.banner {
+	margin: 10px 12px 0;
+	padding: 10px 12px;
+	font-size: 0.93rem;
+	background: var(--bg-attention);
+	border: 1px solid var(--border-attention);
+	border-radius: 6px;
+}
+
+/* Connect screen */
+
+.connect {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	padding: 48px 16px;
+	text-align: center;
+}
+
+.connect h1 {
+	font-size: 1.4rem;
+	font-weight: 600;
+}
+
+.connect .banner {
+	margin: 0;
+}
+
+.user-code {
+	padding: 8px 16px;
+	font:
+		600 1.7rem / 1.3 ui-monospace,
+		SFMono-Regular,
+		Menlo,
+		monospace;
+	letter-spacing: 2px;
+	background: var(--bg-muted);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+/* Settings form */
+
+.field {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px;
+	border-bottom: 1px solid var(--border-muted);
+}
+
+.field.stacked {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+	font-weight: 600;
+}
+
+.note {
+	font-size: 0.86rem;
+	font-weight: 400;
+	color: var(--fg-muted);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+	height: 2.2em;
+	padding: 0 8px;
+	color: var(--fg);
+	background: var(--bg);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+input[type="number"] {
+	width: 4.5em;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+	border-color: var(--accent);
+	outline: 1px solid var(--accent);
+	outline-offset: -1px;
+}
+
+input[type="checkbox"] {
+	width: 1em;
+	height: 1em;
+	accent-color: var(--accent);
+}
+
+.hidden-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px 12px;
+	border-bottom: 1px solid var(--border-muted);
+}
+
+.form-title {
+	font-size: 1rem;
+	font-weight: 600;
+}
+
+.hidden-list .pull {
+	align-items: center;
+	padding-right: 8px;
+}
+
+.hidden-list .pull a {
+	padding: 8px 12px;
+}
+
+.lists {
+	padding-bottom: 16px;
+}
