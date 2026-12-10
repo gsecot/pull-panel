@@ -142,7 +142,8 @@ npm run icons      # regenerate PNG icons from assets/icon.svg
 npm run package    # build and zip dist/ for the Chrome Web Store
 ```
 
-Store listing texts, screenshots and the promo tile live in `store/`.
+Store listing texts, screenshots and the promo tile live in `store/`; see
+[RELEASE.md](RELEASE.md) for cutting a release and publishing it.
 
 ## License
 

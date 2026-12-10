@@ -5,9 +5,9 @@ images are in this folder; `npm run package` builds the upload zip.
 
 ## Package
 
-- **Upload:** `pull-panel-<version>.zip` from `npm run package`. Bump
-  `version` in `public/manifest.json` (and `package.json`) before every new
-  upload.
+- **Upload:** `pull-panel-<version>.zip` from the GitHub release (see
+  `RELEASE.md`), or from `npm run package` locally. Every upload needs a new
+  version: `npm version patch` bumps both `package.json` and the manifest.
 
 ## Store listing tab
 

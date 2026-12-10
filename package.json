@@ -17,7 +17,8 @@
 		"format": "biome check --write .",
 		"icons": "node scripts/generate-icons.mjs",
 		"test": "vitest run",
-		"package": "npm run build && node scripts/package.mjs"
+		"package": "npm run build && node scripts/package.mjs",
+		"version": "node scripts/sync-version.mjs && git add public/manifest.json"
 	},
 	"dependencies": {
 		"react": "^19.3.1",
