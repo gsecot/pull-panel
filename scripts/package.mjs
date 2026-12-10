@@ -16,7 +16,9 @@ function collect(dir, files = {}) {
 	return files;
 }
 
-const { version } = JSON.parse(readFileSync(join(dist, "manifest.json"), "utf8"));
+const { version } = JSON.parse(
+	readFileSync(join(dist, "manifest.json"), "utf8"),
+);
 const out = resolve(root, `pull-panel-${version}.zip`);
 writeFileSync(out, zipSync(collect(dist), { level: 9 }));
 console.log(relative(root, out));
